@@ -36,59 +36,6 @@
   }
 }
 
-.hero-eyebrow-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: var(--radius-pill);
-  background-color: #FFFFFF;
-  border: 1.5px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  max-width: 100%;
-  margin-bottom: 1.25rem;
-  transition: all var(--transition-fast);
-}
-
-.hero-eyebrow-badge:hover {
-  border-color: var(--green-primary);
-  transform: translateY(-2px);
-}
-
-.eyebrow-live-pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #10B981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  animation: pulseGreen 2s infinite cubic-bezier(0.66, 0, 0, 1);
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-@keyframes pulseGreen {
-  0% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-  }
-}
-
-.eyebrow-text {
-  font-family: var(--font-sans);
-  font-size: clamp(0.6875rem, 1.8vw, 0.78125rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--green-primary);
-  white-space: normal;
-  line-height: 1.2;
-}
-
 .hero-title {
   font-size: clamp(2.25rem, 5.5vw, 4.25rem);
   font-weight: 800;
