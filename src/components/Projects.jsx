@@ -448,12 +448,6 @@ function ProjectCard({ proj, openGallery }) {
         <h3 className="project-card-title">{proj.title}</h3>
         <p className="project-card-desc">{proj.description}</p>
 
-        {proj.outcome && (
-          <p className="project-card-outcome">
-            <strong>Outcome:</strong> {proj.outcome}
-          </p>
-        )}
-
         <div className="project-stack-row">
           {proj.stack.map((tech, i) => (
             <span key={i} className="tech-chip">{tech}</span>
