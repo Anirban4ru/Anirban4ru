@@ -255,6 +255,7 @@ export const content = {
         role: "Junior Data Science Analyst — Agribusiness",
         company: "YuvaIntern",
         period: "08/2026 – 09/2026 · Remote",
+        skills: ["Python", "EDA", "Statistical Modelling", "Data Pipelines"],
         bullets: [
           "Analysed agribusiness datasets via Exploratory Data Analysis (EDA) and statistical modelling, improving supply-chain efficiency and price-indicator accuracy.",
           "Engineered automated Python data pipelines for cleaning and normalization, eliminating record anomalies across large-scale datasets.",
@@ -265,6 +266,7 @@ export const content = {
         role: "Full Stack Development Intern",
         company: "CodSoft",
         period: "06/2024 – 07/2024 · Remote",
+        skills: ["TypeScript", "React.js", "REST APIs", "Agile Sprints"],
         bullets: [
           "Shipped 3 production-ready, responsive web applications using TypeScript, React.js, and CSS within 4-week Agile sprints.",
           "Optimized UI component architecture, resolving cumulative layout shift (CLS) issues and cross-browser rendering inconsistencies.",

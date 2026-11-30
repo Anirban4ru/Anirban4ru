@@ -284,10 +284,6 @@ export default function Projects() {
                 className="featured-card-video"
                 aria-label={`${featured.title} demonstration video`}
               />
-              <span className="video-live-pill" aria-hidden="true">
-                <span className="video-live-dot" />
-                <span>DEMO LOOP</span>
-              </span>
             </div>
           ) : (
             <button

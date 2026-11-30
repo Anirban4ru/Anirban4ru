@@ -285,9 +285,9 @@
     position: static;
   }
 
-  .blob-image-container {
-    width: 230px;
-    height: 250px;
+  .hero-photo-card {
+    width: 240px;
+    height: 265px;
     margin: 0 auto 1.5rem;
     position: relative;
     border: 4px solid #FFFFFF;
