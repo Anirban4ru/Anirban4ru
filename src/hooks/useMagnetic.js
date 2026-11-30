@@ -1,59 +1,63 @@
 import { useEffect, useRef } from 'react';
-import { animate } from 'animejs';
 
 /**
  * useMagnetic:
- * Attaches smooth magnetic physics to interactive elements (CTAs, badges, buttons).
- * Element tracks the cursor within its bounds and springs elastically back into place.
+ * Attaches smooth, hardware-accelerated magnetic physics to interactive elements.
+ * Uses requestAnimationFrame and compositor-level transforms with zero CPU/library overhead.
  */
-export function useMagnetic(strength = 0.3) {
+export function useMagnetic(strength = 0.22) {
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // Check reduced motion
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const isFinePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    let anim = null;
+    if (prefersReducedMotion || !isFinePointer) return;
+
+    let rafId = null;
+    let targetX = 0;
+    let targetY = 0;
+
+    const updateTransform = () => {
+      el.style.transform = `translate3d(${targetX.toFixed(2)}px, ${targetY.toFixed(2)}px, 0)`;
+      rafId = null;
+    };
 
     const handleMouseMove = (e) => {
       const rect = el.getBoundingClientRect();
-      const relX = e.clientX - (rect.left + rect.width / 2);
-      const relY = e.clientY - (rect.top + rect.height / 2);
+      targetX = (e.clientX - (rect.left + rect.width / 2)) * strength;
+      targetY = (e.clientY - (rect.top + rect.height / 2)) * strength;
 
-      if (anim) anim.pause();
-
-      anim = animate(el, {
-        translateX: relX * strength,
-        translateY: relY * strength,
-        duration: 350,
-        ease: 'outQuad',
-      });
+      el.style.transition = 'transform 0.1s cubic-bezier(0.16, 1, 0.3, 1)';
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateTransform);
+      }
     };
 
     const handleMouseLeave = () => {
-      if (anim) anim.pause();
-
-      anim = animate(el, {
-        translateX: 0,
-        translateY: 0,
-        duration: 800,
-        ease: 'outElastic(1, 0.4)',
-      });
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      el.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+      el.style.transform = 'translate3d(0, 0, 0)';
+      setTimeout(() => {
+        if (el) el.style.transition = '';
+      }, 650);
     };
 
-    el.addEventListener('mousemove', handleMouseMove);
+    el.addEventListener('mousemove', handleMouseMove, { passive: true });
     el.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       el.removeEventListener('mousemove', handleMouseMove);
       el.removeEventListener('mouseleave', handleMouseLeave);
-      if (anim) anim.pause();
     };
   }, [strength]);
 

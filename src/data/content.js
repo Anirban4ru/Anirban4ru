@@ -75,24 +75,43 @@ export const content = {
     eyebrow: "SELECTED WORK",
     headline: "Production systems built with rigor from schema to deployment.",
     featured: {
-      id: "meditrace",
+      id: "gaze",
       badge: "FEATURED CASE STUDY",
-      title: "MediTrace: Decentralized Supply Chain",
-      category: "Web3 · Arbitrum Sepolia L2 · Full Stack",
+      title: "GAZE: Smart Privacy & Anti-Shoulder-Surfing Shield",
+      category: "Desktop · Computer Vision · C# / .NET · ONNX",
       year: "2026",
-      description: "A decentralized pharmaceutical traceability platform integrating EVM smart contracts with simulated IoT cold-chain telemetry (2°C–8°C), designed to prevent counterfeit drug entry across supply-chain stages.",
-      outcome: "Implemented cryptographic host-domain whitelisting on the Pharmacy Inspector Terminal to harden against phishing and DNS spoofing. Deployed an event-driven off-chain indexer on Arbitrum Sepolia L2 targeting low-latency webhook delivery for real-time state tracking.",
-      stack: ["Next.js", "Solidity", "Arbitrum Sepolia L2", "Node.js", "OpenCV.js", "Supabase", "Tailwind CSS"],
-      github: "https://github.com/Anirban4ru/MediTrace",
-      live: "https://meditraceorg.vercel.app/",
-      image: "/projects/MediTrace/1.png",
+      description: "An open-source Windows privacy desktop utility that uses real-time local computer vision and head-pose estimation to automatically blur displays when you look away or when an unauthorized second person approaches.",
+      outcome: "Engineered 100% on-device AI inference via ONNX Runtime and OpenCV with zero outbound network sockets. Developed hardware-accelerated Direct3D 11 frosted blur overlays across multiple monitors with sub-50ms reaction latency and 6-pose calibration.",
+      stack: ["C#", ".NET / WPF", "ONNX Runtime", "Computer Vision", "Direct3D 11", "OpenCV"],
+      video: "/projects/Gaze/gaze-ad.mp4",
+      poster: "/projects/Gaze/poster.jpg",
+      github: "https://github.com/Anirban4ru/Gaze",
+      releases: "https://github.com/Anirban4ru/Gaze/releases",
+      releasesLabel: "Releases & Download",
+      live: "https://gazeapp.vercel.app/",
+      image: "/projects/Gaze/poster.jpg",
       images: [
-        '/projects/MediTrace/1.png', '/projects/MediTrace/2.png', '/projects/MediTrace/3.png',
-        '/projects/MediTrace/4.png', '/projects/MediTrace/5.png', '/projects/MediTrace/6.png',
-        '/projects/MediTrace/7.png', '/projects/MediTrace/8.png'
+        "/projects/Gaze/poster.jpg"
       ]
     },
     projects: [
+      {
+        id: "meditrace",
+        title: "MediTrace: Decentralized Supply Chain",
+        category: "Web3 · Arbitrum Sepolia L2 · Full Stack",
+        year: "2026",
+        description: "A decentralized pharmaceutical traceability platform integrating EVM smart contracts with simulated IoT cold-chain telemetry (2°C–8°C), designed to prevent counterfeit drug entry across supply-chain stages.",
+        outcome: "Implemented cryptographic host-domain whitelisting on the Pharmacy Inspector Terminal to harden against phishing and DNS spoofing. Deployed an event-driven off-chain indexer on Arbitrum Sepolia L2 targeting low-latency webhook delivery for real-time state tracking.",
+        stack: ["Next.js", "Solidity", "Arbitrum Sepolia L2", "Node.js", "OpenCV.js", "Supabase", "Tailwind CSS"],
+        github: "https://github.com/Anirban4ru/MediTrace",
+        live: "https://meditraceorg.vercel.app/",
+        image: "/projects/MediTrace/1.png",
+        images: [
+          '/projects/MediTrace/1.png', '/projects/MediTrace/2.png', '/projects/MediTrace/3.png',
+          '/projects/MediTrace/4.png', '/projects/MediTrace/5.png', '/projects/MediTrace/6.png',
+          '/projects/MediTrace/7.png', '/projects/MediTrace/8.png'
+        ]
+      },
       {
         id: "nourish",
         title: "Nourish (DietarySystemApp)",

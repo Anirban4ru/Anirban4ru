@@ -160,8 +160,29 @@ export default function Projects() {
   const featuredRef      = useRef(null);
   const secondaryGridRef = useRef(null);
   const featuredTriggerRef = useRef(null);
+  const videoRef         = useRef(null);
 
   const [activeGallery, setActiveGallery] = useState(null);
+
+  // Auto-pause video when scrolled out of viewport to eliminate GPU/CPU background burn
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [featured.video]);
 
   // Entrance animation
   useEffect(() => {
@@ -248,27 +269,49 @@ export default function Projects() {
 
         {/* Featured Project */}
         <article className="featured-project-card" ref={featuredRef} aria-label={`Featured project: ${featured.title}`}>
-          <button
-            ref={featuredTriggerRef}
-            className="featured-card-visual"
-            onClick={() => openGallery(featured, featuredTriggerRef)}
-            aria-label={`View ${featured.title} screenshot gallery (${featured.images?.length ?? 0} images)`}
-            disabled={!featured.images?.length}
-          >
-            <img
-              src={featured.image}
-              alt={`${featured.title} — project preview`}
-              className="featured-card-img"
-              loading="eager"
-              decoding="async"
-            />
-            {featured.images?.length > 1 && (
-              <span className="gallery-peek-badge" aria-hidden="true">
-                <Eye size={15} aria-hidden="true" />
-                <span>View {featured.images.length} screens</span>
+          {featured.video ? (
+            <div className="featured-card-visual is-video-visual">
+              <video
+                ref={videoRef}
+                src={featured.video}
+                poster={featured.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls={false}
+                preload="metadata"
+                className="featured-card-video"
+                aria-label={`${featured.title} demonstration video`}
+              />
+              <span className="video-live-pill" aria-hidden="true">
+                <span className="video-live-dot" />
+                <span>DEMO LOOP</span>
               </span>
-            )}
-          </button>
+            </div>
+          ) : (
+            <button
+              ref={featuredTriggerRef}
+              className="featured-card-visual"
+              onClick={() => openGallery(featured, featuredTriggerRef)}
+              aria-label={`View ${featured.title} screenshot gallery (${featured.images?.length ?? 0} images)`}
+              disabled={!featured.images?.length}
+            >
+              <img
+                src={featured.image}
+                alt={`${featured.title} — project preview`}
+                className="featured-card-img"
+                loading="eager"
+                decoding="async"
+              />
+              {featured.images?.length > 1 && (
+                <span className="gallery-peek-badge" aria-hidden="true">
+                  <Eye size={15} aria-hidden="true" />
+                  <span>View {featured.images.length} screens</span>
+                </span>
+              )}
+            </button>
+          )}
 
           <div className="featured-card-content">
             <div className="featured-card-top-row">
@@ -300,8 +343,21 @@ export default function Projects() {
                   aria-label={`View ${featured.title} live platform (opens in new tab)`}
                 >
                   <Globe size={16} aria-hidden="true" />
-                  <span>Live Platform</span>
+                  <span>Live Website</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+              {featured.releases && (
+                <a
+                  href={featured.releases}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-pill btn-lavender-pill project-link-btn"
+                  aria-label={`Download ${featured.title} releases (opens in new tab)`}
+                >
+                  <Download size={16} aria-hidden="true" />
+                  <span>{featured.releasesLabel || 'GitHub Releases'}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}
               {featured.github && (
@@ -313,11 +369,11 @@ export default function Projects() {
                   aria-label={`View ${featured.title} GitHub repository (opens in new tab)`}
                 >
                   <GithubIcon size={16} aria-hidden="true" />
-                  <span>View Repository</span>
+                  <span>GitHub Page</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}
-              {featured.images?.length > 0 && (
+              {!featured.video && featured.images?.length > 0 && (
                 <button
                   className="btn-pill btn-secondary-outline project-link-btn"
                   onClick={() => openGallery(featured, featuredTriggerRef)}
@@ -406,6 +462,19 @@ function ProjectCard({ proj, openGallery }) {
 
         <div className="project-card-footer">
           <div className="project-card-actions">
+            {proj.live && (
+              <a
+                href={proj.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-live-btn"
+                aria-label={`${proj.title} live platform (opens in new tab)`}
+              >
+                <Globe size={14} aria-hidden="true" />
+                <span>Live Platform</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
             {proj.github && (
               <a
                 href={proj.github}

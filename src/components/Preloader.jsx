@@ -7,6 +7,15 @@ export default function Preloader({ onFinish, onUnravelStart }) {
   const [currentStep, setCurrentStep] = useState(0);
   const [unwrapping, setUnwrapping] = useState(false);
 
+  const handleSkip = () => {
+    sessionStorage.setItem(SESSION_KEY, '1');
+    setUnwrapping(true);
+    if (onUnravelStart) onUnravelStart();
+    setTimeout(() => {
+      if (onFinish) onFinish();
+    }, 450);
+  };
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasVisited = sessionStorage.getItem(SESSION_KEY);
@@ -44,6 +53,15 @@ export default function Preloader({ onFinish, onUnravelStart }) {
   return (
     <div className={`preloader-screen ${unwrapping ? 'is-unwrapping' : ''}`} aria-hidden="true">
       <div className="preloader-curtain-accent"></div>
+
+      <button
+        type="button"
+        className="preloader-skip-btn"
+        onClick={handleSkip}
+        aria-label="Skip introduction animation"
+      >
+        <span>Skip intro</span>
+      </button>
 
       <div className="preloader-content-wrap">
         <div className={`preloader-word-box ${currentStep === 0 ? 'is-active' : currentStep > 0 ? 'is-passed' : ''}`}>

@@ -16,23 +16,31 @@ export default function CustomCursor() {
     // Enable cursor-hidden mode on root
     document.documentElement.classList.add('has-custom-cursor');
 
-    let mouseX = -100;
-    let mouseY = -100;
+    let targetX = -100;
+    let targetY = -100;
+    let rafId = null;
     let isVisible = false;
 
     const interactiveSelector =
       'a, button, [role="button"], input, textarea, select, .project-card-visual, .lightbox-thumb, .btn-pill, .tech-chip, .lightbox-nav-btn, .lightbox-close-btn';
 
+    const render = () => {
+      pointer.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+      rafId = null;
+    };
+
     const onMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+      targetX = e.clientX;
+      targetY = e.clientY;
 
       if (!isVisible) {
         pointer.style.opacity = '1';
         isVisible = true;
       }
 
-      pointer.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      if (!rafId) {
+        rafId = requestAnimationFrame(render);
+      }
     };
 
     const onMouseDown = () => {
@@ -44,7 +52,7 @@ export default function CustomCursor() {
     };
 
     const onMouseOver = (e) => {
-      if (e.target.closest(interactiveSelector)) {
+      if (e.target && e.target.closest && e.target.closest(interactiveSelector)) {
         pointer.classList.add('is-hovering');
       } else {
         pointer.classList.remove('is-hovering');
@@ -70,6 +78,7 @@ export default function CustomCursor() {
 
     return () => {
       document.documentElement.classList.remove('has-custom-cursor');
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
@@ -97,9 +106,6 @@ export default function CustomCursor() {
             <stop offset="0%" stopColor="#02332D" />
             <stop offset="100%" stopColor="#0A4D43" />
           </linearGradient>
-          <filter id="cursorGlow" x="-20%" y="-20%" width="150%" height="150%">
-            <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="rgba(0, 0, 0, 0.35)" />
-          </filter>
         </defs>
         {/* Precision triangular stealth delta pointer */}
         <path
@@ -109,7 +115,6 @@ export default function CustomCursor() {
           strokeWidth="1.4"
           strokeLinejoin="round"
           strokeLinecap="round"
-          filter="url(#cursorGlow)"
         />
         {/* Subtle inner emerald core facet */}
         <path

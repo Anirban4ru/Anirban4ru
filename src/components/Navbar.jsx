@@ -34,19 +34,28 @@ export default function Navbar() {
   const resumeBtnRef = useMagnetic(0.24);
   const ctaBtnRef    = useMagnetic(0.26);
 
-  // ── Scroll: only used for navbar shrink + scroll-progress bar ────────────
+  // ── Scroll: throttled via rAF for smooth navbar morph & progress bar ────
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 90);
+    let ticking = false;
+    const bar = document.getElementById('scroll-progress');
 
-      // Scroll progress bar
-      const bar = document.getElementById('scroll-progress');
-      if (bar) {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const progress  = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-        bar.style.width = `${progress}%`;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const currentY = window.scrollY;
+          setScrolled(currentY > 90);
+
+          if (bar) {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = maxScroll > 0 ? (currentY / maxScroll) * 100 : 0;
+            bar.style.width = `${progress}%`;
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);

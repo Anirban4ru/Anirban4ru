@@ -43,6 +43,33 @@
   transition: all 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
+.preloader-skip-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--transition-fast);
+  z-index: 10;
+}
+
+.preloader-skip-btn:hover {
+  background-color: #FFFFFF;
+  color: var(--green-primary);
+  border-color: var(--green-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
 .preloader-content-wrap {
   position: relative;
   height: 90px;

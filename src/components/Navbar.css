@@ -323,16 +323,21 @@
 /* Mobile Drawer - Dropdown Sheet */
 .mobile-nav-drawer {
   position: fixed;
-  top: 72px;
+  top: 76px;
   left: 0;
   width: 100%;
-  height: calc(100vh - 72px);
+  height: calc(100vh - 76px);
   background-color: rgba(24, 26, 24, 0.45);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 9998;
   pointer-events: auto;
   animation: fadeIn 0.25s ease-out forwards;
+}
+
+.navbar-header.is-shrunk-pill .mobile-nav-drawer {
+  top: 66px;
+  height: calc(100vh - 66px);
 }
 
 .mobile-nav-content {

@@ -47,8 +47,60 @@
   cursor: default;
 }
 
+.featured-card-visual.is-video-visual {
+  cursor: default;
+  background-color: #0c1511;
+  position: relative;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.featured-card-video {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.video-live-pill {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(24, 26, 24, 0.85);
+  color: #FFFFFF;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.video-live-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background-color: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+  display: inline-block;
+  animation: pulseGreen 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
 @media (max-width: 640px) {
   .featured-card-visual {
+    min-height: 220px;
+  }
+  .featured-card-video {
     min-height: 220px;
   }
 }
@@ -348,6 +400,30 @@
   color: #FFFFFF;
   transform: translateY(-1px);
   box-shadow: 0 3px 8px rgba(2, 51, 45, 0.18);
+}
+
+.project-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: var(--green-primary);
+  border: 1px solid var(--green-primary);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.project-live-btn:hover {
+  background-color: var(--green-primary-hover);
+  border-color: var(--green-primary-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(2, 51, 45, 0.22);
 }
 
 /* Lightbox Modal with Priority Z-Index */
